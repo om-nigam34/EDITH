@@ -2,6 +2,10 @@
 fastapi
 uvicorn[standard]
 python-dotenv
+# Brain: live-data lookups (weather, news, Wikipedia, currency, crypto)
+httpx
+# Brain: world-clock lookups need an IANA timezone database on Windows
+tzdata
 anthropic
 openai
 google-genai

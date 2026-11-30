@@ -1,3 +1,68 @@
+# EDITH update — Brain router, live data, HUD redesign
+
+## Why
+
+Every request, including "open notepad", used to be an LLM API call, and the
+history grew without limit. EDITH now has a local "Brain" that decides where
+each request goes before anything is spent.
+
+## How a request is routed
+
+| Route | Examples | Cost |
+|---|---|---|
+| `smalltalk` | hello, thanks, who are you | local, free |
+| `task` | open notepad, volume 40, screenshot, set a timer, note this down, "open X and play Y" | local, free |
+| `live` | weather in Delhi tomorrow, top news, dollar to rupee, bitcoin price, time in Tokyo, wiki on X | free public APIs, no key |
+| `live` + LLM | "who is the current PM of India" — headlines/wiki are fetched, then the LLM phrases the answer | one API call, with fresh context |
+| `ai` | everything else | one API call |
+
+Design rule: rules fire only on unambiguous, full-sentence patterns. If the
+brain isn't sure, the LLM gets the request. Shutdown/restart/sleep always ask
+for a spoken "yes" within 30 s and are never part of a compound command.
+English, Hindi and Hinglish are supported.
+
+## Fewer tokens on the calls that do happen
+
+- Plain conversational questions are sent **without tool schemas**
+  (`BRAIN_SLIM_CALLS`). Anything that sounds like an action keeps the tools.
+- History is trimmed at user-turn boundaries (`memory/store.trim_history`),
+  never splitting a tool call from its result.
+
+## New / changed files
+
+- NEW `agent/brain.py`, `agent/live.py`, `tests/`
+- `agent/core.py`, `agent/providers.py` (`use_tools` flag on all four providers),
+  `agent/persona.py`, `main.py`, `memory/store.py`, `config.py`
+- `frontend/index.html`, `style.css`, `app.js` — HUD redesign: particle orb,
+  live system/weather panels, a trace showing which route each request took,
+  a local/live/AI counter, quick-command chips, keyboard shortcuts
+  (`/` type, `M` talk, `Esc` stop, `Up` previous command), mobile drawer,
+  reduced-motion support. Gesture code is unchanged.
+- `requirements.txt` — `httpx`, `tzdata`
+
+## New settings (.env, all optional)
+
+- `BRAIN_ENABLED=true` — `false` sends everything to the LLM like before
+- `BRAIN_SLIM_CALLS=true` — drop tool schemas for plain questions
+- `DEFAULT_CITY=Kanpur` — used for "what's the weather"
+
+## Not verified here — please run once on your machine
+
+The build sandbox could not reach the live-data services, so those parsers
+were tested only against documented response shapes. The provider changes
+were unit-tested, not run against real keys. Smoke test:
+
+```
+pip install -r requirements.txt
+python -m pytest -q
+python main.py      # then say or type: weather, top news, dollar to rupee, bitcoin price, tell me a joke
+```
+
+Check the "Where requests went" panel: the first four should be local/live,
+only the joke should count as AI.
+
+---
+
 # EDITH update — voice accuracy, wake word, gesture-reactive orb
 
 Reference points for this pass: the open-sourced part of

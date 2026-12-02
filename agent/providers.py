@@ -13,7 +13,7 @@
 from __future__ import annotations
 
 import json
-from typing import Any, Callable, Protocol
+from typing import Any, Callable, Protocol, cast
 
 from config import config
 
@@ -34,9 +34,11 @@ class LLMProvider(Protocol):
         system_prompt: str,
         on_tool_call: OnToolCall,
         on_state: OnState,
+        use_tools: bool = True,
     ) -> tuple[str, list[Any]]:
         """Runs one full user turn, including any tool calls, and returns
-        (final_text, updated_history)."""
+        (final_text, updated_history). use_tools=False leaves the tool schemas
+        off the request (the brain's slim-call path for plain questions)."""
         ...
 
 
@@ -52,19 +54,20 @@ class AnthropicProvider:
         self.max_tokens = max_tokens
         self.tools = TOOLS
 
-    async def run_turn(self, history, user_text, system_prompt, on_tool_call, on_state):
+    async def run_turn(self, history, user_text, system_prompt, on_tool_call, on_state, use_tools=True):
         history = list(history)
         history.append({"role": "user", "content": user_text})
 
         final_text = ""
         for _ in range(MAX_TOOL_ITERATIONS):
             on_state("thinking", "")
+            extra = {"tools": self.tools} if use_tools else {}
             response = await self.client.messages.create(
                 model=self.model,
                 max_tokens=self.max_tokens,
                 system=system_prompt,
-                tools=self.tools,
                 messages=history,
+                **extra,
             )
             history.append({"role": "assistant", "content": response.content})
 
@@ -102,19 +105,20 @@ class OpenAIProvider:
         self.max_tokens = max_tokens
         self.tools = OPENAI_TOOLS
 
-    async def run_turn(self, history, user_text, system_prompt, on_tool_call, on_state):
+    async def run_turn(self, history, user_text, system_prompt, on_tool_call, on_state, use_tools=True):
         input_list = list(history)
         input_list.append({"role": "user", "content": user_text})
 
         final_text = ""
         for _ in range(MAX_TOOL_ITERATIONS):
             on_state("thinking", "")
+            extra = {"tools": self.tools} if use_tools else {}
             response = await self.client.responses.create(
                 model=self.model,
                 instructions=system_prompt,
-                tools=self.tools,
                 input=input_list,
                 max_output_tokens=self.max_tokens,
+                **extra,
             )
             input_list += response.output
 
@@ -161,7 +165,7 @@ class GeminiProvider:
             )
         ]
 
-    async def run_turn(self, history, user_text, system_prompt, on_tool_call, on_state):
+    async def run_turn(self, history, user_text, system_prompt, on_tool_call, on_state, use_tools=True):
         types = self.types
         contents = list(history)
         contents.append(types.Content(role="user", parts=[types.Part.from_text(text=user_text)]))
@@ -174,7 +178,7 @@ class GeminiProvider:
                 contents=contents,
                 config=types.GenerateContentConfig(
                     system_instruction=system_prompt,
-                    tools=self.tools,
+                    tools=self.tools if use_tools else None,
                     max_output_tokens=self.max_tokens,
                 ),
             )
@@ -204,6 +208,14 @@ class GeminiProvider:
 
 
 class GroqProvider:
+    """
+    Groq's free tier: no credit card, gated only by rate limits (fast
+    inference on open-weight models like Llama 3.3). Groq exposes an
+    OpenAI-compatible Chat Completions endpoint, so this reuses the
+    `openai` SDK pointed at Groq's base URL instead of a separate
+    dependency.
+    """
+
     name = "groq"
 
     def __init__(self, api_key: str, model: str, max_tokens: int):
@@ -215,7 +227,7 @@ class GroqProvider:
         self.max_tokens = max_tokens
         self.tools = CHAT_COMPLETIONS_TOOLS
 
-    async def run_turn(self, history, user_text, system_prompt, on_tool_call, on_state):
+    async def run_turn(self, history, user_text, system_prompt, on_tool_call, on_state, use_tools=True):
         messages = list(history)
         if messages and messages[0].get("role") == "system":
             messages[0]["content"] = system_prompt
@@ -226,12 +238,19 @@ class GroqProvider:
         final_text = ""
         for _ in range(MAX_TOOL_ITERATIONS):
             on_state("thinking", "")
-            response = await self.client.chat.completions.create(
-                model=self.model,
-                messages=messages,
-                tools=self.tools,
-                max_tokens=self.max_tokens,
-            )
+            if use_tools:
+                response = await self.client.chat.completions.create(
+                    model=self.model,
+                    messages=cast(Any, messages),
+                    max_tokens=self.max_tokens,
+                    tools=cast(Any, self.tools),
+                )
+            else:
+                response = await self.client.chat.completions.create(
+                    model=self.model,
+                    messages=cast(Any, messages),
+                    max_tokens=self.max_tokens,
+                )
             choice = response.choices[0]
             messages.append(choice.message.model_dump(exclude_none=True))
 

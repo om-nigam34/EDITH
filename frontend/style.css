@@ -59,7 +59,7 @@ button { font-family: inherit; }
           mask-image: radial-gradient(ellipse at center, #000 35%, transparent 88%);
 }
 
-/* ---------------------------------------------------------------- layout */
+/* layout */
 
 .hud {
   position: relative;
@@ -129,7 +129,7 @@ button { font-family: inherit; }
   align-items: center;
 }
 
-/* ---------------------------------------------------------------- panels */
+/* panels */
 
 .panel {
   position: relative;
@@ -208,7 +208,7 @@ kbd {
   font: 500 12px var(--font-num); color: var(--ice); text-align: center;
 }
 
-/* ------------------------------------------------------------------- orb */
+/* orb */
 
 .orb-wrap { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 

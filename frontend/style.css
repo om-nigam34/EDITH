@@ -266,7 +266,7 @@ body.state-thinking .halo-outer { animation-duration: 9s; }
 .route-trace.on-ai    g.rt-ai    .rt-name { fill: var(--text); }
 @keyframes flow { to { stroke-dashoffset: -24; } }
 
-/* ------------------------------------------------------------------ chat */
+/* chat */
 
 .chat {
   flex: 1;
@@ -319,7 +319,7 @@ body.state-thinking .halo-outer { animation-duration: 9s; }
 .msg.typing .bubble span:nth-child(3) { animation-delay: 0.3s; }
 @keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
 
-/* ------------------------------------------------------------------ dock */
+/* dock */
 
 .dock { flex: none; width: min(100%, 700px); display: flex; align-items: center; gap: 10px; padding-top: 12px; }
 

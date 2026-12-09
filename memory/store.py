@@ -22,6 +22,61 @@ from config import config
 MAX_TEXT_LOG_ENTRIES = 500
 
 
+def _is_turn_start(item: Any) -> bool:
+    """True for a real user message (plain text) - not a tool_result / function output.
+    Works on all four providers' history shapes: dicts (Anthropic, OpenAI, Groq) and
+    Gemini Content objects."""
+    if isinstance(item, dict):
+        return item.get("role") == "user" and isinstance(item.get("content"), str)
+    if getattr(item, "role", None) != "user":
+        return False
+    parts = getattr(item, "parts", None) or []
+    return (
+        bool(parts)
+        and any(getattr(p, "text", None) for p in parts)
+        and not any(getattr(p, "function_response", None) for p in parts)
+    )
+
+
+def has_tool_traces(history: list[Any]) -> bool:
+    """True if any tool call/result is in the history (every provider's format)."""
+    for item in history:
+        if isinstance(item, dict):
+            if item.get("role") == "tool" or item.get("tool_calls") or item.get("type") in ("function_call", "function_call_output"):
+                return True
+            content = item.get("content")
+            if isinstance(content, list):
+                for block in content:
+                    kind = block.get("type") if isinstance(block, dict) else getattr(block, "type", None)
+                    if kind in ("tool_use", "tool_result"):
+                        return True
+        else:
+            if getattr(item, "type", None) == "function_call":
+                return True
+            for part in getattr(item, "parts", None) or []:
+                if getattr(part, "function_call", None) or getattr(part, "function_response", None):
+                    return True
+            content = getattr(item, "content", None)
+            if isinstance(content, list) and any(getattr(b, "type", None) == "tool_use" for b in content):
+                return True
+    return False
+
+
+def trim_history(history: list[Any], max_turns: int) -> list[Any]:
+    """Keeps the last `max_turns` user turns, cutting only at a turn boundary so a
+    tool_use is never separated from its tool_result. Without this the whole history
+    is re-sent (and re-billed) on every call, forever."""
+    if max_turns <= 0 or not history:
+        return history
+    starts = [i for i, item in enumerate(history) if _is_turn_start(item)]
+    if len(starts) <= max_turns:
+        return history
+    cut = starts[-max_turns]
+    first = history[0]
+    keep_system = cut > 0 and isinstance(first, dict) and first.get("role") == "system"
+    return ([first] if keep_system else []) + history[cut:]
+
+
 class MemoryStore:
     def __init__(self):
         self._live_history: list[dict[str, Any]] = []

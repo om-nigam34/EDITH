@@ -1,13 +1,11 @@
-"""
-Parsing tests for agent/live.py.
+# Parsing tests for agent/live.py.
 
-Each fetcher swallows every error and returns None (so a bad response can never crash EDITH),
-which also means a parsing bug would be completely silent. These tests feed every fetcher a
-response shaped like the service's documented format and check the exact output.
+# Each fetcher swallows every error and returns None (so a bad response can never crash EDITH),
+# which also means a parsing bug would be completely silent. These tests feed every fetcher a
+# response shaped like the service's documented format and check the exact output.
 
-They prove the parsing code is right for those shapes. They do NOT prove the services still
-answer in that shape today - for that, run the five-line smoke test in CHANGES.md on your machine.
-"""
+# They prove the parsing code is right for those shapes. They do NOT prove the services still
+# answer in that shape today - for that, run the five-line smoke test in CHANGES.md on your machine.
 
 import asyncio
 import sys

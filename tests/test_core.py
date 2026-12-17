@@ -1,12 +1,9 @@
-"""
-Integration tests: the core's routing between brain and LLM, history trimming, local-only
-mode, and the real main.py WebSocket protocol (via FastAPI's TestClient).
+# Integration tests: the core's routing between brain and LLM, history trimming, local-only
+# mode, and the real main.py WebSocket protocol (via FastAPI's TestClient).
 
-No network, no real tools, no audio, no API keys, and nothing is written to your real
-data/ folder - storage is redirected to a temp directory before anything imports it.
-
-Run from the project root:   python -m pytest tests -q
-"""
+# No network, no real tools, no audio, no API keys, and nothing is written to your real
+# data/ folder - storage is redirected to a temp directory before anything imports it.
+# Run from the project root:   python -m pytest tests -q
 
 import asyncio
 import sys
@@ -18,7 +15,8 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-# ---- redirect storage BEFORE anything creates a MemoryStore -------------------------------
+# redirect storage BEFORE anything creates a MemoryStore
+
 from config import Config  # noqa: E402
 
 _TMP = Path(tempfile.mkdtemp(prefix="edith_test_"))
@@ -57,10 +55,7 @@ def make_agent(provider="default", brain="default"):
 def respond(agent, text):
     return asyncio.run(agent.respond(text))
 
-
-# ---------------------------------------------------------------------------------------------
 # core routing
-# ---------------------------------------------------------------------------------------------
 
 def test_local_requests_never_reach_the_llm():
     agent, prov = make_agent()
@@ -83,7 +78,7 @@ def test_action_like_requests_keep_tools():
     agent, prov = make_agent()
     respond(agent, "write a script and open it in vs code")
     assert prov.calls[-1]["use_tools"] is True
-    respond(agent, "yes")                                  # short follow-ups keep tools too
+    respond(agent, "yes")                           # short follow-ups keep tools too
     assert prov.calls[-1]["use_tools"] is True
 
 
@@ -116,8 +111,8 @@ def test_live_context_and_local_history_reach_the_llm():
     respond(agent, "open notepad")
     respond(agent, "who won the match last night")
     prompt = prov.calls[-1]["system_prompt"]
-    assert "Headline one" in prompt                      # live headlines for this request
-    assert "open notepad" in prompt                      # the LLM is told what was already done locally
+    assert "Headline one" in prompt                # live headlines for this request
+    assert "open notepad" in prompt                # the LLM is told what was already done locally
 
 
 def test_local_turns_are_logged_for_continuity():
@@ -140,9 +135,7 @@ def test_brain_can_be_disabled():
     assert turn.route == "ai" and len(prov.calls) == 1 and prov.calls[0]["use_tools"] is True
 
 
-# ---------------------------------------------------------------------------------------------
 # history trimming
-# ---------------------------------------------------------------------------------------------
 
 def _anthropic_history(turns):
     h = []
@@ -211,9 +204,7 @@ def test_has_tool_traces_in_every_shape():
     assert not has_tool_traces([])
 
 
-# ---------------------------------------------------------------------------------------------
 # main.py WebSocket protocol
-# ---------------------------------------------------------------------------------------------
 
 def _load_main():
     """Imports main.py with the voice modules stubbed (no mic, no audio, no TTS network) and

@@ -1,12 +1,9 @@
-"""
-Router tests for EDITH's brain - no network, no real tools.
+# Router tests for EDITH's brain - no network, no real tools.
+# Every live-data fetcher is replaced with a fake that records the call, so these tests also
+# prove that "defer to the LLM" cases never trigger a fetch.
 
-Every live-data fetcher is replaced with a fake that records the call, so these tests also
-prove that "defer to the LLM" cases never trigger a fetch.
-
-Run from the project root:   python -m pytest tests -q
-or without pytest:           python tests/test_brain.py
-"""
+# Run from the project root:   python -m pytest tests -q
+# or without pytest:           python tests/test_brain.py
 
 import asyncio
 import sys

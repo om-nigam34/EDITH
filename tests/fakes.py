@@ -1,5 +1,5 @@
-"""Fake live-data fetchers shared by the brain/core tests. Installed per test by conftest.py
-(except in test_live.py, which needs the real fetchers), so they can't leak between modules."""
+# Fake live-data fetchers shared by the brain/core tests. Installed per test by conftest.py
+# (except in test_live.py, which needs the real fetchers), so they can't leak between modules.
 
 from agent import live
 

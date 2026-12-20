@@ -10,7 +10,7 @@ from tests import fakes  # noqa: E402
 
 @pytest.fixture(autouse=True)
 def fake_network(request):
-    """Every test except test_live.py gets fake live-data fetchers - no test touches the network."""
+    # Every test except test_live.py gets fake live-data fetchers - no test touches the network.
     if request.module.__name__.endswith("test_live"):
         yield
         return

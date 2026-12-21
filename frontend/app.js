@@ -39,9 +39,7 @@ let continuousMode = false;
 let conversationStarted = false;
 let lastAutoListenAt = 0;
 
-// ---------------------------------------------------------------------------
 // Small helpers
-// ---------------------------------------------------------------------------
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -68,9 +66,7 @@ function wsSend(payload) {
   return true;
 }
 
-// ---------------------------------------------------------------------------
 // Connection
-// ---------------------------------------------------------------------------
 
 function setConn(kind) {
   connEl.classList.toggle('ok', kind === 'ok');
@@ -145,9 +141,7 @@ function connect() {
   };
 }
 
-// ---------------------------------------------------------------------------
 // State + conversation
-// ---------------------------------------------------------------------------
 
 function setState(state, detail) {
   document.body.className = document.body.className.replace(/\bstate-\S+/g, '').trim();
@@ -224,9 +218,7 @@ function routeLit(route) {
   routeTimer = setTimeout(() => routeTrace.classList.remove('on-local', 'on-live', 'on-ai'), 6000);
 }
 
-// ---------------------------------------------------------------------------
 // Input
-// ---------------------------------------------------------------------------
 
 const cmdHistory = [];
 let histIdx = -1;
@@ -341,9 +333,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// ---------------------------------------------------------------------------
 // Side panels
-// ---------------------------------------------------------------------------
 
 function tickClock() {
   const now = new Date();
@@ -400,10 +390,8 @@ function renderStats(s) {
   bar.setAttribute('aria-label', summary);
 }
 
-// ---------------------------------------------------------------------------
 // Orb: a rotating point sphere on a 2D canvas (no WebGL, no dependency).
 // Its colour follows the assistant's state, and it swells with the voice.
-// ---------------------------------------------------------------------------
 
 const orbCanvas = $('orbCanvas');
 const orbCtx = orbCanvas.getContext('2d');

@@ -23,9 +23,9 @@ MAX_TEXT_LOG_ENTRIES = 500
 
 
 def _is_turn_start(item: Any) -> bool:
-    """True for a real user message (plain text) - not a tool_result / function output.
-    Works on all four providers' history shapes: dicts (Anthropic, OpenAI, Groq) and
-    Gemini Content objects."""
+    # True for a real user message (plain text) - not a tool_result / function output.
+    # Works on all four providers' history shapes: dicts (Anthropic, OpenAI, Groq) and
+    # Gemini Content objects.
     if isinstance(item, dict):
         return item.get("role") == "user" and isinstance(item.get("content"), str)
     if getattr(item, "role", None) != "user":
@@ -39,7 +39,7 @@ def _is_turn_start(item: Any) -> bool:
 
 
 def has_tool_traces(history: list[Any]) -> bool:
-    """True if any tool call/result is in the history (every provider's format)."""
+    # True if any tool call/result is in the history (every provider's format).
     for item in history:
         if isinstance(item, dict):
             if item.get("role") == "tool" or item.get("tool_calls") or item.get("type") in ("function_call", "function_call_output"):
@@ -63,9 +63,9 @@ def has_tool_traces(history: list[Any]) -> bool:
 
 
 def trim_history(history: list[Any], max_turns: int) -> list[Any]:
-    """Keeps the last `max_turns` user turns, cutting only at a turn boundary so a
-    tool_use is never separated from its tool_result. Without this the whole history
-    is re-sent (and re-billed) on every call, forever."""
+    # Keeps the last `max_turns` user turns, cutting only at a turn boundary so a
+    # tool_use is never separated from its tool_result. Without this the whole history
+    # is re-sent (and re-billed) on every call, forever.
     if max_turns <= 0 or not history:
         return history
     starts = [i for i, item in enumerate(history) if _is_turn_start(item)]

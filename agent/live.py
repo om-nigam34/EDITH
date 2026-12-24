@@ -1,18 +1,16 @@
-"""
-Live-data fetchers for EDITH's brain.
+# Live-data fetchers for EDITH's brain.
 
-Every function here is keyless (no extra API account needed) and fails soft:
-on any network/parse error it returns None, and the brain then falls back to
-the LLM instead of crashing or inventing an answer.
+# Every function here is keyless (no extra API account needed) and fails soft:
+# on any network/parse error it returns None, and the brain then falls back to
+# the LLM instead of crashing or inventing an answer.
 
-Sources:
-  - weather   : Open-Meteo (geocoding + forecast)
-  - news      : Google News RSS
-  - wiki      : Wikipedia (opensearch + REST summary)
-  - currency  : open.er-api.com
-  - crypto    : CoinGecko simple price
-  - world time: local, via zoneinfo (no network)
-"""
+# Sources:
+#   - weather   : Open-Meteo (geocoding + forecast)
+#   - news      : Google News RSS
+#   - wiki      : Wikipedia (opensearch + REST summary)
+#   - currency  : open.er-api.com
+#   - crypto    : CoinGecko simple price
+#   - world time: local, via zoneinfo (no network)
 
 from __future__ import annotations
 

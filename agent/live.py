@@ -5,6 +5,7 @@
 # the LLM instead of crashing or inventing an answer.
 
 # Sources:
+
 #   - weather   : Open-Meteo (geocoding + forecast)
 #   - news      : Google News RSS
 #   - wiki      : Wikipedia (opensearch + REST summary)
@@ -32,7 +33,7 @@ async def _get(url: str, params: dict | None = None) -> httpx.Response:
         return response
 
 
-# ---------------------------------------------------------------- weather
+# weather
 
 _WMO = {
     0: "clear sky", 1: "mostly clear", 2: "partly cloudy", 3: "overcast",
@@ -84,7 +85,7 @@ async def weather(city: str, day: int = 0) -> Optional[str]:
         return None
 
 
-# ------------------------------------------------------------------- news
+# news
 
 async def news(topic: str = "", limit: int = 5) -> Optional[list[str]]:
     """Returns up to `limit` headline strings ('Title (Source)'), or None."""
@@ -110,7 +111,7 @@ async def news(topic: str = "", limit: int = 5) -> Optional[list[str]]:
         return None
 
 
-# -------------------------------------------------------------- wikipedia
+# wikipedia
 
 async def wiki(query: str) -> Optional[tuple[str, str]]:
     """Returns (title, short extract) for the best Wikipedia match, or None."""
@@ -134,7 +135,7 @@ async def wiki(query: str) -> Optional[tuple[str, str]]:
         return None
 
 
-# --------------------------------------------------------------- currency
+# currency
 
 CURRENCY_ALIASES = {
     "usd": "USD", "dollar": "USD", "dollars": "USD", "$": "USD", "buck": "USD", "bucks": "USD",
@@ -164,7 +165,7 @@ async def convert_currency(amount: float, src: str, dst: str) -> Optional[str]:
         return None
 
 
-# ----------------------------------------------------------------- crypto
+# crypto
 
 CRYPTO_IDS = {
     "bitcoin": "bitcoin", "btc": "bitcoin",
@@ -191,7 +192,7 @@ async def crypto_price(coin_id: str) -> Optional[str]:
         return None
 
 
-# ------------------------------------------------------------- world time
+# world time
 
 TIMEZONES = {
     "london": "Europe/London", "uk": "Europe/London", "paris": "Europe/Paris",

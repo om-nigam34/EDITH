@@ -47,10 +47,7 @@ from typing import Any, Awaitable, Callable, Optional
 
 from agent import live
 
-# ----------------------------------------------------------------------------
 # Result type
-# ----------------------------------------------------------------------------
-
 
 @dataclass
 class BrainResult:
@@ -61,9 +58,7 @@ class BrainResult:
     context: str = ""             # extra context for the LLM when handled=False
 
 
-# ----------------------------------------------------------------------------
 # Language detection + reply templates (English / Hindi / Hinglish)
-# ----------------------------------------------------------------------------
 
 _DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 _HINGLISH = {
@@ -124,9 +119,7 @@ def t(key: str, lang: str, **kw: Any) -> str:
     return T[key].get(lang, T[key]["en"]).format(**kw)
 
 
-# ----------------------------------------------------------------------------
 # Small helpers
-# ----------------------------------------------------------------------------
 
 _FAIL = re.compile(
     r"couldn't|can't|cannot|needs:|isn't installed|not found|failed|only supports|"

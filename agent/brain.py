@@ -175,7 +175,7 @@ def _fmt_num(v: float) -> str:
     return f"{v:.10g}"
 
 
-# -- safe arithmetic ---------------------------------------------------------
+# safe arithmetic
 
 _BIN_OPS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
@@ -237,7 +237,7 @@ def _test_math(s: str) -> Optional[dict]:
     return {"expr": shown, "value": _fmt_num(value)}
 
 
-# -- unit conversion ---------------------------------------------------------
+# unit conversion
 
 _UNIT_TABLE: dict[str, tuple[str, float]] = {}
 
@@ -285,7 +285,7 @@ def _test_units(s: str) -> Optional[dict]:
     return {"text": f"{_fmt_num(n)} {a} = {_fmt_num(round(out, 4))} {b}", "value": _fmt_num(round(out, 4)), "unit": b}
 
 
-# -- targets (apps / sites) --------------------------------------------------
+# targets (apps / sites)
 
 _HI_ALIASES = {
     "नोटपैड": "notepad", "कैलकुलेटर": "calculator", "क्रोम": "chrome", "यूट्यूब": "youtube",
@@ -315,9 +315,9 @@ _NO = re.compile(
     r"^(?:no|nope|nah|cancel|stop|don'?t|abort|never ?mind|nahi|nahin|नहीं|mat karo|रहने दो|rehne do)$"
 )
 
-# ----------------------------------------------------------------------------
+
 # Rule plumbing
-# ----------------------------------------------------------------------------
+
 
 Handler = Callable[[dict, str], Awaitable[Any]]
 
@@ -360,9 +360,7 @@ _TOOL_HINT = re.compile(
 )
 
 
-# ----------------------------------------------------------------------------
 # The brain
-# ----------------------------------------------------------------------------
 
 
 class Brain:
@@ -394,7 +392,7 @@ class Brain:
         self._smalltalk = self._build_smalltalk()
         self._tool_words = {w for k in (*self.apps, *self.sites, *EXTRA_SITES) for w in k.split()}
 
-    # ------------------------------------------------------------------ API
+# API
 
     async def handle(self, text: str) -> BrainResult:
         raw = text.strip()
@@ -481,7 +479,7 @@ class Brain:
             "saved": saved, "pct": round(100 * saved / total) if total else 0,
         }
 
-    # -------------------------------------------------------------- plumbing
+    #  plumbing
 
     async def _tool(self, name: str, **kwargs: Any) -> str:
         return await self._run(name, kwargs)

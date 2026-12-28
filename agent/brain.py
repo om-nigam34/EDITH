@@ -544,7 +544,7 @@ class Brain:
             return key
         return re.sub(r"\.exe$", "", value)
 
-    # ----------------------------------------------------------- timers
+# timers
 
     def _schedule(self, seconds: float, message: str) -> None:
         async def runner() -> None:
@@ -564,7 +564,7 @@ class Brain:
             except Exception:  # noqa: BLE001
                 self.notifiers.discard(notify)
 
-    # ------------------------------------------------------------ smalltalk
+# smalltalk
 
     def _build_smalltalk(self) -> list[tuple[Callable[[str], Optional[dict]], Callable[[str], str]]]:
         def greeting(lang: str) -> str:
@@ -609,7 +609,7 @@ class Brain:
             (_rx(r"^(?:(?:brain |api )?(?:stats|statistics|usage)|how many (?:api )?calls(?: did you (?:save|make))?|api calls)$"), stats_reply),
         ]
 
-    # ---------------------------------------------------------------- rules
+# rules
 
     def _build_rules(self) -> list[Rule]:
         R = Rule

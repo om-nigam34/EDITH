@@ -622,7 +622,7 @@ class Brain:
         pct = r"\s*(?:%|percent|प्रतिशत)?"
 
         return [
-            # ---- power (confirmation required) ----
+            # power (confirmation required)
             R("power", rx(
                 rf"^(?:(?P<a>shut ?down|power off|restart|reboot|sleep|hibernate)(?:\s+(?:the\s+)?{machine})?"
                 rf"|turn off\s+(?:the\s+)?{machine}"
@@ -637,7 +637,7 @@ class Brain:
                 r"|(?:screenshot|screen shot)(?:\s+(?:le|lo|le lo|karo|kar do|lena))?|स्क्रीनशॉट.*)$"
             ), self._h_screenshot),
 
-            # ---- timers / reminders ----
+            # timers / reminders 
             R("cancel_timers", rx(r"^(?:cancel|clear|stop|delete)\s+(?:all\s+)?(?:my\s+)?(?:timers?|reminders?|alarms?)$"), self._h_cancel_timers),
             R("timer", rx(
                 rf"^(?:(?:set|start)\s+(?:a\s+)?)?(?:(?P<n>{_NUM})[\s-]*(?P<u>{_UNIT})\s+timer|timer\s+(?:for\s+)?(?P<n2>{_NUM})\s*(?P<u2>{_UNIT}))$"
@@ -651,7 +651,7 @@ class Brain:
                 rf"^(?P<n>{_NUM})\s*(?P<u>{_UNIT})\s+(?:baad|mein|me)\s+(?P<text>.+?)\s+(?:yaad dilana|yaad dila dena|yaad dila do|batana)$"
             ), self._h_remind),
 
-            # ---- notes ----
+            # notes 
             R("notes_read", rx(
                 r"^(?:what (?:are|were) my notes|show (?:me )?(?:my )?notes|read (?:my )?notes|my notes|"
                 r"what did i (?:ask you to remember|note|save|write down)|what do you remember|notes dikhao|मेरे नोट्स.*)$"
@@ -664,7 +664,7 @@ class Brain:
                 r"^(?P<text>.+?)\s+(?:yaad rakho|yaad rakhna|note kar lo|note kar do|नोट कर लो|याद रखो)$"
             ), self._h_notes_save),
 
-            # ---- system status / time ----
+            # system status / time 
             R("status", lambda s, _t=rx(
                 r"^(?:(?:what(?:'s| is)\s+)?(?:my|current|the current)\s+(?:battery|cpu|ram|disk)(?:\s+(?:level|usage|status|percentage|left|space))?"
                 r"|(?:battery|cpu|ram|disk)(?:\s+(?:level|usage|status|percentage))?"

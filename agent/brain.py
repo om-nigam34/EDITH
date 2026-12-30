@@ -687,7 +687,7 @@ class Brain:
                 r"|आज की तारीख.*|आज कौन सा दिन.*|आज क्या (?:तारीख|दिन).*)$"
             ), self._h_date),
 
-            # ---- volume / brightness ----
+            # volume / brightness
             R("vol_max", rx(rf"^(?:(?:set|put)\s+)?(?:(?:max|maximum|full)\s+{vol}|{vol}\s+(?:to\s+)?(?:max|maximum|full))$"), self._h_vol_max),
             R("vol_set", rx(
                 rf"^(?:(?:set|make|turn|put)\s+)?(?:the\s+)?{vol}\s*(?:to|at|=)?\s*(?P<n>\d{{1,3}}){pct}{yes_do}$"
@@ -712,11 +712,11 @@ class Brain:
             R("bright_max", rx(r"^(?:(?:max|maximum|full)\s+brightness|brightness\s+(?:to\s+)?(?:max|maximum|full))$"), lambda g, lang: self._h_brightness({"n": "100"}, lang)),
             R("bright_low", rx(r"^(?:(?:min|minimum|lowest|low|dim)\s+brightness|brightness\s+(?:to\s+)?(?:min|minimum|lowest|low)|dim the screen)$"), lambda g, lang: self._h_brightness({"n": "25"}, lang)),
 
-            # ---- offline maths / units ----
+            # offline maths / units
             R("units", _test_units, self._h_units),
             R("math", _test_math, self._h_math),
 
-            # ---- web ----
+            # web 
             R("search", rx(
                 r"^(?:search(?:\s+up)?|google|look ?up)\s+(?:for\s+)?(?P<q>.+?)(?:\s+(?:on|in|using)\s+(?:google|the web|web|internet|chrome))?$"
             ), self._h_search),
@@ -724,7 +724,7 @@ class Brain:
             R("play", rx(r"^play\s+(?:some\s+)?(?P<q>.+?)(?:\s+(?:on|in)\s+youtube)?$"), self._h_play),
             R("play_hl", rx(r"^(?P<q>.+?)\s+(?:chalao|chala do|bajao|baja do|चलाओ|बजाओ|चला दो|बजा दो)$"), self._h_play),
 
-            # ---- apps / sites ----
+            # apps / sites 
             R("close", rx(r"^(?:close|quit|exit|kill|terminate|shut down)\s+(?:the\s+)?(?P<t>.+)$"), self._h_close, check=resolves_app),
             R("close_hl", rx(r"^(?P<t>.+?)\s+(?:band karo|band kar do|band kar|बंद करो|बंद कर दो|बंद कर)$"), self._h_close, check=resolves_app),
             R("goto", rx(r"^(?:go to|visit|navigate to|take me to|browse to)\s+(?:the\s+)?(?P<t>.+)$"), self._h_open, check=resolves),
@@ -732,7 +732,7 @@ class Brain:
             R("open_hl", rx(r"^(?P<t>.+?)\s+(?:kholo|khol do|khol de|khol|खोलो|खोल दो|खोल दे|खोलिए|चालू करो|शुरू करो)$"), self._h_open, check=resolves),
         ]
 
-    # -------------------------------------------------------------- handlers
+    # handlers
 
     async def _h_power(self, g: dict, lang: str) -> str:
         word = (g.get("a") or g.get("b") or g.get("c") or "turn off").replace(" ", "")

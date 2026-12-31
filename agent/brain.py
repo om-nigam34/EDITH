@@ -926,7 +926,7 @@ class Brain:
             r = await live.convert_currency(1.0, src, "INR")
             return self._live_done(r, raw) if r else miss
 
-        # crypto
+        # crypto  ---->>
         m = _R_CRYPTO.match(norm)
         if m:
             coin = live.CRYPTO_IDS[m["c"] or m["c2"]]

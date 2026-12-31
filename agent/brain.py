@@ -875,7 +875,7 @@ class Brain:
             result = await self._tool("open_website", site=key)
         return result if _failed(result) else t("opened", lang, x=label)
 
-    # ------------------------------------------------------------------ live
+    # live
 
     async def _try_live(self, norm: str, raw: str) -> Optional[BrainResult]:
         words = norm.split()
@@ -890,20 +890,20 @@ class Brain:
             ),
         )
 
-        # --- world time ---
+        # world time
         m = _R_WORLD_TIME.match(norm)
         if m:
             city = next(g for g in m.groups() if g)
             r = live.world_time(city)
             return self._live_done(r, raw) if r else None
 
-        # --- weather ---
+        # weather
         if _is_weather(norm):
             city, day = _weather_args(norm, self.default_city)
             r = await live.weather(city, day)
             return self._live_done(r, raw) if r else miss
 
-        # --- news ---
+        # news
         topic = _news_topic(norm)
         if topic is not None:
             items = await live.news(topic)
@@ -914,7 +914,7 @@ class Brain:
             speech = head + " " + " ".join(re.sub(r"\s*\([^)]*\)$", "", h) + "." for h in items[:3])
             return self._live_done(f"{head}\n{body}", raw, speech=speech)
 
-        # --- currency ---
+        # currency
         m = _R_CURRENCY.match(norm)
         if m:
             amount = float(m["n"]) if m["n"] else 1.0
@@ -926,7 +926,7 @@ class Brain:
             r = await live.convert_currency(1.0, src, "INR")
             return self._live_done(r, raw) if r else miss
 
-        # --- crypto ---
+        # crypto
         m = _R_CRYPTO.match(norm)
         if m:
             coin = live.CRYPTO_IDS[m["c"] or m["c2"]]

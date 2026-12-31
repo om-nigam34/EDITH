@@ -914,7 +914,7 @@ class Brain:
             speech = head + " " + " ".join(re.sub(r"\s*\([^)]*\)$", "", h) + "." for h in items[:3])
             return self._live_done(f"{head}\n{body}", raw, speech=speech)
 
-        # --- currency ---
+        # currency
         m = _R_CURRENCY.match(norm)
         if m:
             amount = float(m["n"]) if m["n"] else 1.0

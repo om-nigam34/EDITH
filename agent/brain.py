@@ -948,7 +948,7 @@ class Brain:
                         short = " ".join(sentences[:2])[:360]
                         return self._live_done(f"{title}: {short}", raw)
 
-        # --- freshness-sensitive questions: fetch headlines, let the LLM answer from them ---
+        # freshness-sensitive questions: fetch headlines, let the LLM answer from them
         if _R_LIVE_RAG.search(norm):
             items = await live.news(norm, limit=6)
             if not items:

@@ -933,7 +933,7 @@ class Brain:
             r = await live.crypto_price(coin)
             return self._live_done(r, raw) if r else miss
 
-        # --- Wikipedia (only for clear "who is / tell me about" lookups) ---
+        # Wikipedia (only for clear "who is / tell me about" lookups)
         m = _R_WIKI.match(norm)
         if m:
             q = m["q"].strip()

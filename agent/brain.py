@@ -966,9 +966,8 @@ class Brain:
         return self._done("live", reply, raw, speech=speech)
 
 
-# ----------------------------------------------------------------------------
 # Live-route patterns
-# ----------------------------------------------------------------------------
+
 
 _R_WORLD_TIME = re.compile(
     r"^(?:what(?:'s| is)\s+)?(?:the\s+)?(?:current\s+)?time\s+(?:is it\s+)?(?:in|at)\s+([a-z ]+?)(?:\s+(?:right now|now|currently))?$"
